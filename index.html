@@ -226,7 +226,7 @@ const DAYS = [
         'Pack-along option: water, fruit, and snacks in the cooler to protect the 3:30 PM check-in'
       ]},
       {id:'orange',coords:[10.562, -61.475],name:'Orange Valley Fishing Pier',area:'Orange Valley',optional:true,drive:15,dwell:20,query:'Orange Valley Fishing Depot Trinidad',photo:PHOTOS.orange,short:'Short pause for fishing boats and Gulf of Paria views.',detail:'Drop this first if it threatens the 3:30 PM Caroni arrival.'},
-      {id:'caroni',coords:[10.594, -61.454],name:'Caroni Swamp boat tour',area:'Caroni Bird Sanctuary',anchor:true,drive:20,dwell:150,query:'Caroni Bird Sanctuary Visitor Centre Trinidad',photo:PHOTOS.caroni,short:'Confirmed tour with Nanan’s (2 persons, $100 TTD each, Taniele Clarke).',detail:'Meet at the entrance near Nanan’s billboard sign where boats are in the water by 3:30 PM. Tour runs 4:00 PM to ~6:30 PM. Parking is on the left opposite the pier. Ask for Victor or Lester.',fixed:'15:30',booking:true},
+      {id:'caroni',coords:[10.594, -61.454],name:'Caroni Swamp boat tour',area:'Caroni Bird Sanctuary',anchor:true,drive:20,dwell:180,query:'Caroni Bird Sanctuary Visitor Centre Trinidad',photo:PHOTOS.caroni,short:'Confirmed tour with Nanan’s (2 persons, $100 TTD each, Taniele Clarke).',detail:'Meet at the entrance near Nanan’s billboard sign where boats are in the water by 3:30 PM. Tour runs 4:00 PM to ~6:30 PM. Parking is on the left opposite the pier. Ask for Victor or Lester.',fixed:'15:30',booking:true},
       {id:'paramin',coords:[10.742, -61.555],name:'Paramin arrival',area:'Northern Range',isStay:true,drive:40,dwell:30,query:ACCOMMODATION.query,photo:PHOTOS.paramin,short:ACCOMMODATION.short,detail:ACCOMMODATION.detail}
     ]
   },
@@ -329,18 +329,19 @@ function schedule(day){
       if(s.anchor)uncertain=true;
       return;
     }
-    let t=null;
+    let t=null,lateBy=null;
     if(s.fixed){
-      if(!uncertain){
-        const reach=cursor+(s.drive||0);
-        if(reach<mins(s.fixed))out.push({buffer:true,start:reach,end:mins(s.fixed)});
-        t=Math.max(reach,mins(s.fixed));
-      }else t=mins(s.fixed);
-      cursor=t;uncertain=false;
+      // Fixed appointments never slide; report a late predicted arrival separately.
+      const reach=(!uncertain&&cursor!==null)?cursor+(s.drive||0):null;
+      const fixedAt=mins(s.fixed);
+      if(reach!==null&&reach<fixedAt)out.push({buffer:true,start:reach,end:fixedAt});
+      t=fixedAt;
+      lateBy=reach===null?null:Math.max(0,reach-fixedAt);
+      uncertain=false;
     }else if(!uncertain){
-      t=cursor+(s.drive||0);cursor=t;
+      t=cursor===null?null:cursor+(s.drive||0);cursor=t;
     }
-    out.push({s:s,time:t});
+    out.push({s:s,time:t,lateBy:lateBy});
     cursor=t===null?null:t+(s.dwell||0);
   });
   return {items:out,wrap:uncertain?null:cursor};
@@ -438,7 +439,8 @@ function dayView(day){
     const s=x.s,skip=!!ds.skipped[s.id]||(s.choice&&ds.beach==='none');
     return '<div class="stop-row '+(skip?'is-skipped':'')+'">'
       +'<span class="stop-time">'+(skip?'Skipped':clock(x.time))+'</span>'
-      +'<div class="stop-main"><a class="stop-title" href="#stop/'+day.id+'/'+s.id+'">'+esc(stopLabel(s,ds))+'</a><span class="stop-sub">'+esc(s.area)+(s.isStay?' · Stay':'')+(s.anchor?' · Anchor':'')+'</span></div>'
+      +'<div class="stop-main"><a class="stop-title" href="#stop/'+day.id+'/'+s.id+'">'+esc(stopLabel(s,ds))+'</a><span class="stop-sub">'+esc(s.area)+(s.isStay?' · Stay':'')+(s.anchor?' · Anchor':'')+'</span>'
+      +(x.lateBy>0?'<span class="stop-sub">AT RISK — '+x.lateBy+' min after the fixed 3:30 PM check-in; the 4:00 PM tour stays fixed.</span>':'')+'</div>'
       +'<label class="done-box"><input type="checkbox" '+(ds.visited[s.id]?'checked':'')+' aria-label="Mark '+esc(s.name)+' visited" data-day="'+day.id+'" data-stop="'+s.id+'" class="js-visit"></label>'
       +'</div>';
   }).join('');
@@ -473,7 +475,7 @@ function stopView(day,stop){
   const stayLinks=stop.isStay?'<p><a href="'+esc(ACCOMMODATION.listingUrl)+'" target="_blank" rel="noopener noreferrer">Airbnb listing</a> · <a href="'+esc(ACCOMMODATION.pinUrl)+'" target="_blank" rel="noopener noreferrer">Map pin</a></p>':'';
   return '<section class="stop-page"><p class="eyebrow"><a href="#day/'+day.id+'">'+esc(day.label)+'</a> · '+esc(stop.area)+'</p>'
     +'<h2>'+esc(stopLabel(stop,ds))+'</h2>'
-    +'<p class="stop-meta">'+esc(day.date)+' · '+clock(item?item.time:null)+'</p>'
+    +'<p class="stop-meta">'+esc(day.date)+' · '+clock(item?item.time:null)+(item&&item.lateBy>0?' · AT RISK: '+item.lateBy+' min after fixed check-in; 4:00 PM tour stays fixed':'')+'</p>'
     +fig(stop.photo,stop.name)
     +'<p class="stop-lead">'+esc(stop.short)+'</p>'
     +'<div class="stop-facts"><span><strong>'+clock(item?item.time:null)+'</strong> planned</span><span><strong>'+stop.dwell+' min</strong> allowance</span></div>'
