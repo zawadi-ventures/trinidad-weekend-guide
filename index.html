@@ -231,20 +231,16 @@ const DAYS = [
     ]
   },
   {
-    id:'sun',label:'Sunday',date:'December 27, 2026',title:'River & North Coast',
-    route:'Paramin → Maracas → Three Pools → Blanchisseuse → Paramin',
-    origin:'Paramin',dest:'Paramin, Trinidad',depart:'09:30',
-    mapOrigin:'Paramin, Trinidad',mapDest:'Blanchisseuse, Trinidad',
-    focus:'Three Pools is the main anchor. Verify river conditions before heading out.',
+    id:'sun',label:'Sunday',date:'December 27, 2026',title:'Maracas & North Coast',
+    route:'Paramin → Maracas Lookout → Maracas Bay → Fort Abercromby → Las Cuevas → Paramin',
+    origin:'Paramin',dest:'Paramin, Trinidad',depart:'12:00',
+    mapOrigin:'Paramin, Trinidad',mapDest:'Las Cuevas, Trinidad',
+    focus:'Relaxed North Coast day, no hike: Maracas Lookout photos, Bake & Shark as brunch, then Fort Abercromby and Las Cuevas Bay.',
     stops:[
-      {id:'maracas',coords:[10.735, -61.522],name:'Maracas Lookout',area:'North Coast Road',optional:true,drive:45,dwell:20,query:'Maracas Lookout Trinidad',photo:PHOTOS.maracas,short:'Brief viewpoint pause if visibility and pull-off are safe.',detail:'Skip in fog, heavy rain, or unsafe traffic.'},
-      {id:'pools',coords:[10.778, -61.339],name:'Three Pools',area:'Marianne River · Blanchisseuse',drive:60,dwell:150,query:'Three Pools Blanchisseuse Trinidad',photo:PHOTOS.pools,short:'Forest approach and natural pools along the Marianne River.',detail:'Uneven trail, stream crossings, and slippery rocks. Do not enter fast or rising water.',bring:'Grip water shoes, dry bag, swimwear, towel, insect repellent, water.',anchor:true},
-      {id:'lunch-sun',coords:[10.795, -61.303],name:'Lunch in Blanchisseuse',area:'Blanchisseuse',optional:true,drive:30,dwell:55,query:'Blanchisseuse Trinidad food',short:'Unhurried meal after the river.',detail:'Carry TTD cash; coastal options are modest and seasonal.',lunchOptions:[
-        'Blanchisseuse village cookshops & roadside grills (confirm what is open on arrival)',
-        'Beachfront / Las Cuevas bake-and-shark or casual bites on the way back',
-        'Picnic backup: sandwiches, fruit, and drinks packed from Paramin'
-      ]},
-      {id:'beach',coords:[10.796, -61.306],name:'One beach—or none',area:'North Coast',optional:true,choice:true,drive:30,dwell:60,query:'Blanchisseuse Bay Trinidad',photo:PHOTOS.beach,short:'Choose Blanchisseuse Bay, Las Cuevas, or skip the beach.',detail:'Decide based on energy, weather, and road conditions.'},
+      {id:'maracas',coords:[10.735, -61.522],name:'Maracas Lookout',area:'North Coast Road',drive:45,dwell:15,query:'Maracas Lookout Trinidad',photo:PHOTOS.home,short:'Panoramic North Coast viewpoint for photos and roadside snacks.',detail:'Stop only where the pull-off and visibility are safe.'},
+      {id:'bake-shark',coords:[10.7657, -61.4471],name:'Bake & Shark at Maracas Bay',area:'Maracas Bay',drive:20,dwell:75,query:'Maracas Bay Trinidad bake and shark',photo:PHOTOS.home,short:'Make this the first meal: Bake & Shark brunch at the bay.',detail:'Keep it relaxed and treat this as brunch; no separate full breakfast stop is needed.'},
+      {id:'fort-abercromby',coords:[10.785883, -61.393356],name:'Fort Abercromby Lookout',area:'Las Cuevas',optional:true,drive:15,dwell:20,query:'Fort Abercromby Las Cuevas Trinidad',short:'Historic cannons and a North Coast viewpoint.',detail:'Short stairway access, not a hike. Skip if stairs or footing are not appealing.'},
+      {id:'las-cuevas',coords:[10.781435, -61.392020],name:'Las Cuevas Bay',area:'North Coast',optional:true,drive:5,dwell:60,query:'Las Cuevas Bay Trinidad',short:'Easy beach, relaxing, and photos 7 km east of Maracas.',detail:'Use the beach facilities, follow posted surf guidance, and leave a buffer for the return drive.'},
       {id:'paramin-stay-sun',coords:[10.742, -61.555],name:'Paramin View · Airbnb Stay',area:'Paramin · Northern Range',isStay:true,drive:45,dwell:0,query:ACCOMMODATION.query,photo:PHOTOS.paramin,short:ACCOMMODATION.short,detail:ACCOMMODATION.detail}
     ]
   },
@@ -265,7 +261,7 @@ const DAYS = [
 
 const PACK = [
   ['Insect repellent & sunscreen','Shared'],
-  ['Grip water shoes / secure river sandals','Sunday'],
+  ['Beach sandals / water shoes','Sunday'],
   ['Dry bag for phone & camera','Sat / Sun'],
   ['Reusable water bottles & cooler','Shared'],
   ['Binoculars & camera','Saturday'],
@@ -294,6 +290,7 @@ function load(){
         skipped:Object.assign({},x.skipped),
         notes:Object.assign({},x.notes)
       });
+      if(d.id==='sun'&&x.depart==='09:30')base.days.sun.depart='12:00';
     });
     return Object.assign(base,old,{days:base.days,pack:Array.isArray(old.pack)?old.pack:[]});
   }catch(e){return base;}
