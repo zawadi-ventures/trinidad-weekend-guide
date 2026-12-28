@@ -206,7 +206,9 @@ const PHOTOS = {
   pools: {src:'https://www.destinationtnt.com/wp-content/uploads/3-pools-20160106_124920-1600x1200.jpg',alt:'Natural rock pool along the Marianne River',caption:'Three Pools · Destination Trinidad & Tobago',url:'https://www.destinationtnt.com/3-pools/'},
   beach: {src:'https://upload.wikimedia.org/wikipedia/commons/6/64/STAPP_156_Icacos_Columbus_Bay.jpg',alt:'North and south coast shoreline of Trinidad',caption:'Coastal shoreline · Grueslayer / Wikimedia Commons · CC BY-SA 4.0',url:'https://commons.wikimedia.org/wiki/File:STAPP_156_Icacos_Columbus_Bay.jpg'},
   aunty: {src:'https://visittrinbago.tt/wp-content/uploads/2022/11/Breakfast-at-Aunty-Julias-in-Paramin-with-Mark-Wiens-300x200.jpg',alt:'Breakfast at Aunty Julia’s in Paramin',caption:'Breakfast at Aunty Julia’s · VisitTrinbago',url:'https://visittrinidad.tt/things-to-do/cuisine/breakfast-and-sunday-lunch-in-paramin-trinidad-with-mark-wiens/'},
-  laVigie: {src:'https://visittrinbago.tt/wp-content/uploads/2022/11/Mark-Wiens-at-La-Vigie-Lookout-in-Paramin-Trinidad-and-Tobago-min-300x200.jpg',alt:'View from La Vigie Lookout',caption:'La Vigie Lookout · VisitTrinbago',url:'https://visittrinidad.tt/attractions/la-vigie-paramin-lookout/'}
+  laVigie: {src:'https://visittrinbago.tt/wp-content/uploads/2026/04/La-Vigie-Paramin-Lookout-1024x768.jpeg',alt:'La Vigie Paramin Lookout sign and view',caption:'La Vigie Lookout · visitTrinbago',url:'https://visittrinbago.tt/attractions/la-vigie-paramin-lookout/'},
+  fortGeorge: {src:'https://upload.wikimedia.org/wikipedia/commons/thumb/5/57/Fort_George%2C_Port_of_Spain_view%2C_Trinidad_and_Tobago.jpg/1280px-Fort_George%2C_Port_of_Spain_view%2C_Trinidad_and_Tobago.jpg',alt:'Fort George cannons overlooking Port of Spain and the Gulf of Paria',caption:'Fort George · John Cray · CC BY-SA 4.0 · resized, otherwise unmodified',url:'https://commons.wikimedia.org/wiki/File:Fort_George,_Port_of_Spain_view,_Trinidad_and_Tobago.jpg',licenseUrl:'https://creativecommons.org/licenses/by-sa/4.0/'},
+  elevenTables: {src:'https://whatson.tt/storage/food_places/google/ChIJ6Sa0avaNNYwRmVKW9DqzjKI_0.jpg',alt:'Interior of 11 Tables bistro in San Fernando',caption:'11 Tables bistro · WhatsOn.tt',url:'https://whatson.tt/food/places/11-tables-bistro-san-fernando-1'}
 };
 
 const DAYS = [
@@ -245,16 +247,17 @@ const DAYS = [
     ]
   },
   {
-    id:'mon',label:'Monday',date:'December 28, 2026',title:'Birthday morning',
-    route:'Paramin → Aunty Julia’s → La Vigie → Phillipine',
-    origin:'Paramin',dest:'Phillipine, Trinidad',depart:'09:30',
-    mapOrigin:'Paramin, Trinidad',mapDest:'Phillipine, Trinidad',
-    focus:'Relaxed morning. Aunty Julia’s breakfast is the anchor; La Vigie is weather-dependent.',
+    id:'mon',label:'Monday',date:'December 28, 2026',title:'La Vigie, Fort George & lunch',
+    route:'Paramin Airbnb → La Vigie Lookout → Fort George → 11 Tables bistro → Phillipine',
+    origin:'Paramin View Airbnb',dest:'Phillipine, Trinidad',depart:'11:00',
+    mapOrigin:'Paramin View Airbnb, Paramin, Trinidad',mapDest:'Phillipine, Trinidad',
+    focus:'Today’s route: leave Paramin at 11:00 AM, take in La Vigie and Fort George, then have lunch at 11 Tables bistro in San Fernando. Drive allowances are estimates; use live directions and allow for traffic.',
     stops:[
-      
-      {id:'breakfast',coords:[10.744, -61.558],name:'Aunty Julia’s',area:'Paramin',drive:15,dwell:75,query:'Aunty Julia’s Paramin Trinidad',photo:PHOTOS.aunty,short:'Birthday breakfast in Paramin.',detail:'Appointment-only; confirm timing at +1 (868) 276-5127.',anchor:true},
-      {id:'vigie',coords:[10.752, -61.556],name:'La Vigie Lookout',area:'Paramin',optional:true,drive:20,dwell:30,query:'La Vigie Lookout Paramin Trinidad',photo:PHOTOS.laVigie,short:'Mountain and coast view before heading south.',detail:'Weather-dependent; skip in low cloud or heavy rain.'},
-      {id:'home',coords:[10.228, -61.463],name:'Return to Phillipine',area:'Home',drive:70,dwell:0,query:'Phillipine Trinidad',short:'Finish the weekend back in Phillipine.',detail:'Allow buffer for the Northern Range descent and traffic.'}
+      {id:'start',coords:[10.742, -61.555],name:'Leave the Airbnb · Paramin View',area:'Paramin',drive:0,dwell:0,query:'10.742,-61.555',photo:PHOTOS.paramin,short:'Start here at the Paramin Airbnb.',detail:'Roll out by 11:00 AM.'},
+      {id:'vigie',coords:[10.752, -61.556],name:'La Vigie Lookout',area:'Paramin',drive:10,dwell:25,query:'La Vigie Paramin Lookout, Fond Pois Doux Road, Trinidad and Tobago',photo:PHOTOS.laVigie,short:'A short viewpoint stop above Paramin.',detail:'Plan for about 10 minutes’ drive from the Airbnb and 25 minutes at the lookout. Government tourism listing: open 5:00 AM–8:00 PM; free entry; street parking.'},
+      {id:'fort-george',coords:[10.6882876, -61.5420497],name:'Fort George',area:'St. James · Diego Martin',drive:40,dwell:40,query:'Fort George Road, St. James, Diego Martin, Trinidad and Tobago',photo:PHOTOS.fortGeorge,short:'Historic cannons and panoramic Port of Spain views.',detail:'Allow 40 minutes for the drive and 40 minutes at the site. National Trust identifies this as a publicly accessible heritage site; Google Maps lists daily hours as 9:00 AM–5:30 PM. Planned arrival is around 12:15 PM. Call +1 (868) 623-4714 to confirm before driving if needed.'},
+      {id:'eleven-tables',coords:[10.273297, -61.461056],name:'11 Tables bistro',area:'San Fernando',drive:75,dwell:75,query:'11 Tables bistro, 2 Cipero Street, San Fernando, Trinidad and Tobago',photo:PHOTOS.elevenTables,short:'Lunch at the restaurant you shared.',detail:'2 Cipero St, San Fernando · (868) 228-9671. WhatsOn.tt lists Monday hours as 6:00 AM–6:00 PM. Allow 75 minutes for this drive and 75 minutes for lunch; call ahead if plans shift.'},
+      {id:'home',coords:[10.228, -61.463],name:'Return to Phillipine',area:'Phillipine',drive:15,dwell:0,query:'Phillipine, Trinidad',short:'Continue to the existing end point for today.',detail:'Allow about 15 minutes from San Fernando; follow live directions.'}
     ]
   }
 ];
@@ -273,16 +276,18 @@ const PACK = [
 ];
 
 const KEY = 'trinidadWeekend_v3_4';
+const PLAN_REVISION = '2026-12-28-monday-route-v1';
 function fresh(){
   const x={};
   DAYS.forEach(d=>x[d.id]={depart:d.depart,visited:{},skipped:{},notes:{},beach:'blanchisseuse'});
-  return {days:x,pack:[],weekNote:'',page:'#weekend'};
+  return {days:x,pack:[],weekNote:'',page:'#weekend',planRevision:PLAN_REVISION};
 }
 function load(){
   const base=fresh();
   try{
     const old=JSON.parse(localStorage.getItem(KEY)||'null');
     if(!old)return base;
+    const planChanged=old.planRevision!==PLAN_REVISION;
     DAYS.forEach(d=>{
       const x=(old.days&&old.days[d.id])||{};
       base.days[d.id]=Object.assign(base.days[d.id],x,{
@@ -292,7 +297,8 @@ function load(){
       });
       if(d.id==='sun'&&x.depart==='09:30')base.days.sun.depart='12:00';
     });
-    return Object.assign(base,old,{days:base.days,pack:Array.isArray(old.pack)?old.pack:[]});
+    if(planChanged)base.days.mon.depart='11:00';
+    return Object.assign(base,old,{planRevision:PLAN_REVISION,days:base.days,pack:Array.isArray(old.pack)?old.pack:[]});
   }catch(e){return base;}
 }
 let state=load();
@@ -307,7 +313,7 @@ const menuBtn=document.getElementById('menu');
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 function fig(p,alt){
   if(!p)return'';
-  return '<figure><div class="plate '+(p.cls||'')+'"><img loading="lazy" referrerpolicy="no-referrer" src="'+esc(p.src)+'" alt="'+esc(alt||p.alt)+'" onerror="this.parentElement.classList.add(\'missing\');this.parentElement.textContent=\'Photo unavailable. Open source below.\'"></div><figcaption><b>'+esc(p.caption)+'</b><a href="'+esc(p.url)+'" target="_blank" rel="noopener noreferrer">Source</a></figcaption></figure>';
+  return '<figure><div class="plate '+(p.cls||'')+'"><img loading="lazy" referrerpolicy="no-referrer" src="'+esc(p.src)+'" alt="'+esc(alt||p.alt)+'" onerror="this.parentElement.classList.add(\'missing\');this.parentElement.textContent=\'Photo unavailable. Open source below.\'"></div><figcaption><b>'+esc(p.caption)+'</b><a href="'+esc(p.url)+'" target="_blank" rel="noopener noreferrer">Source</a>'+(p.licenseUrl?'<a href="'+esc(p.licenseUrl)+'" target="_blank" rel="noopener noreferrer">License</a>':'')+'</figcaption></figure>';
 }
 function mins(t){const a=(t||'09:30').split(':').map(Number);return a[0]*60+a[1];}
 function clock(n){if(n===null||!Number.isFinite(n))return'Check route';n=((n%1440)+1440)%1440;const h=Math.floor(n/60),m=n%60;return((h+11)%12+1)+':'+String(m).padStart(2,'0')+' '+(h>=12?'PM':'AM');}
